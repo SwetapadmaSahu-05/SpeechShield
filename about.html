@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - SpeechShield</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}">
+</head>
+<body>
+    <!-- Animated Background Particles -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="logo-container">
+                <div class="shield-icon">
+                    <svg viewBox="0 0 100 100" width="50" height="50">
+                        <path d="M50 10 L20 25 L20 50 Q20 75 50 90 Q80 75 80 50 L80 25 Z" fill="none" stroke="currentColor" stroke-width="3"/>
+                        <circle cx="50" cy="50" r="15" fill="currentColor" opacity="0.3"/>
+                    </svg>
+                </div>
+                <h1 class="logo-text">SpeechShield</h1>
+            </div>
+            <nav class="nav">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/about" class="nav-link active">About Us</a>
+                <a href="/contact" class="nav-link">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Section -->
+    <main class="main about-main">
+        <div class="container">
+            <!-- Hero Section -->
+            <div class="about-hero">
+                <h2 class="page-title">About SpeechShield</h2>
+                <p class="page-subtitle">Building a safer digital world through AI-powered content moderation</p>
+            </div>
+
+            <!-- Mission Section -->
+            <section class="mission-section">
+                <div class="mission-content">
+                    <div class="mission-text">
+                        <h3 class="section-title">Our Mission</h3>
+                        <p>At SpeechShield, we're committed to making online spaces safer and more inclusive for everyone. Our advanced AI technology helps identify and prevent hate speech, creating digital environments where respectful dialogue can flourish.</p>
+                        <p>We believe that technology should empower communities to maintain healthy conversations while protecting freedom of expression. Our mission is to strike the perfect balance between safety and open discourse.</p>
+                    </div>
+                    <div class="mission-visual">
+                        <div class="floating-icon">
+                            <svg viewBox="0 0 200 200" width="200" height="200">
+                                <defs>
+                                    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#60a5fa;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#4ade80;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                                <path d="M100 20 L40 50 L40 100 Q40 150 100 180 Q160 150 160 100 L160 50 Z" 
+                                      fill="url(#shieldGrad)" opacity="0.3" class="shield-bg"/>
+                                <path d="M100 20 L40 50 L40 100 Q40 150 100 180 Q160 150 160 100 L160 50 Z" 
+                                      fill="none" stroke="url(#shieldGrad)" stroke-width="4" class="shield-outline"/>
+                                <circle cx="100" cy="100" r="30" fill="#4ade80" opacity="0.6" class="pulse-circle"/>
+                                <path d="M80 100 L95 115 L120 85" fill="none" stroke="#e8f4f8" 
+                                      stroke-width="6" stroke-linecap="round" class="check-mark"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Values Section -->
+            <section class="values-section">
+                <h3 class="section-title centered">Our Core Values</h3>
+                <div class="values-grid">
+                    <div class="value-card" data-aos="fade-up">
+                        <div class="value-icon">
+                            <svg viewBox="0 0 100 100" width="60" height="60">
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="#60a5fa" stroke-width="3"/>
+                                <circle cx="50" cy="35" r="12" fill="#60a5fa"/>
+                                <path d="M30 75 Q50 55 70 75" fill="none" stroke="#60a5fa" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h4>Safety First</h4>
+                        <p>Protecting users from harmful content while maintaining the integrity of online communities.</p>
+                    </div>
+                    <div class="value-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="value-icon">
+                            <svg viewBox="0 0 100 100" width="60" height="60">
+                                <rect x="25" y="25" width="50" height="50" rx="5" fill="none" stroke="#4ade80" stroke-width="3"/>
+                                <circle cx="42" cy="42" r="5" fill="#4ade80"/>
+                                <circle cx="58" cy="42" r="5" fill="#4ade80"/>
+                                <path d="M35 60 Q50 70 65 60" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h4>Accuracy</h4>
+                        <p>Leveraging cutting-edge AI to ensure precise detection with minimal false positives.</p>
+                    </div>
+                    <div class="value-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="value-icon">
+                            <svg viewBox="0 0 100 100" width="60" height="60">
+                                <circle cx="35" cy="35" r="15" fill="none" stroke="#d4c5e0" stroke-width="3"/>
+                                <circle cx="65" cy="35" r="15" fill="none" stroke="#d4c5e0" stroke-width="3"/>
+                                <circle cx="50" cy="65" r="15" fill="none" stroke="#d4c5e0" stroke-width="3"/>
+                                <line x1="35" y1="50" x2="50" y2="65" stroke="#d4c5e0" stroke-width="2"/>
+                                <line x1="65" y1="50" x2="50" y2="65" stroke="#d4c5e0" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <h4>Community</h4>
+                        <p>Fostering inclusive environments where diverse voices can engage in meaningful dialogue.</p>
+                    </div>
+                    <div class="value-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="value-icon">
+                            <svg viewBox="0 0 100 100" width="60" height="60">
+                                <path d="M50 20 L60 45 L85 45 L65 60 L75 85 L50 70 L25 85 L35 60 L15 45 L40 45 Z" 
+                                      fill="none" stroke="#a8c5dd" stroke-width="3"/>
+                            </svg>
+                        </div>
+                        <h4>Innovation</h4>
+                        <p>Continuously improving our technology to stay ahead of evolving online threats.</p>
+                    </div>
+                </div>
+            </section>
+
+    <!-- How SpeechShield Works Section -->
+<section class="workflow-section">
+    <h3 class="section-title centered">How SpeechShield Works</h3>
+    <p class="workflow-intro">
+        SpeechShield follows a structured AI-powered pipeline to detect hate
+        speech accurately and in real time.
+    </p>
+
+    <div class="workflow-grid">
+        <div class="workflow-card">
+            <div class="workflow-step">01</div>
+            <h4>Text Input</h4>
+            <p>User submits text through the web interface.</p>
+        </div>
+
+        <div class="workflow-card">
+            <div class="workflow-step">02</div>
+            <h4>Preprocessing</h4>
+            <p>Text is cleaned, normalized, and tokenized.</p>
+        </div>
+
+        <div class="workflow-card">
+            <div class="workflow-step">03</div>
+            <h4>Model Analysis</h4>
+            <p>NLP-based ML model analyzes linguistic patterns.</p>
+        </div>
+
+        <div class="workflow-card">
+            <div class="workflow-step">04</div>
+            <h4>Classification</h4>
+            <p>Text is classified as Hate or Non-Hate Speech.</p>
+        </div>
+
+        <div class="workflow-card">
+            <div class="workflow-step">05</div>
+            <h4>Result Output</h4>
+            <p>Confidence score and category are displayed.</p>
+        </div>
+    </div>
+</section>
+
+
+            <!-- Technology Section -->
+            <section class="tech-section">
+                <h3 class="section-title centered">Our Technology</h3>
+                <div class="tech-content">
+                    <div class="tech-features">
+                        <div class="tech-feature" data-aos="fade-right">
+                            <div class="tech-number">01</div>
+                            <div class="tech-info">
+                                <h4>Advanced NLP Models</h4>
+                                <p>State-of-the-art natural language processing trained on diverse datasets to understand context and nuance.</p>
+                            </div>
+                        </div>
+                        <div class="tech-feature" data-aos="fade-right" data-aos-delay="100">
+                            <div class="tech-number">02</div>
+                            <div class="tech-info">
+                                <h4>Real-Time Analysis</h4>
+                                <p>Lightning-fast processing that analyzes content in under a second without compromising accuracy.</p>
+                            </div>
+                        </div>
+                        <div class="tech-feature" data-aos="fade-right" data-aos-delay="200">
+                            <div class="tech-number">03</div>
+                            <div class="tech-info">
+                                <h4>Continuous Learning</h4>
+                                <p>Our models evolve with emerging patterns, staying current with new forms of online discourse.</p>
+                            </div>
+                        </div>
+                        <div class="tech-feature" data-aos="fade-right" data-aos-delay="300">
+                            <div class="tech-number">04</div>
+                            <div class="tech-info">
+                                 <h4>Customizable Workflows</h4>
+                                 <p>Flexible architecture that allows users to tailor processes, ensuring seamless integration with their existing systems.</p>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    
+<!-- Footer Section -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+
+            <!-- Brand -->
+            <div class="footer-section">
+                <h4>SpeechShield</h4>
+                <p>
+                    Building safer digital spaces through AI-powered hate speech detection.
+                </p>
+            </div>
+
+            <!-- Developers -->
+            <div class="footer-section">
+                <h4>Developers</h4>
+                <p>Swetapadma Sahu</p>
+                <p>Arpita Sasmal</p>
+                <p>Sneha Barik</p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="/about">About Us</a>
+                <a href="/contact">Contact</a>
+            </div>
+
+            <!-- Caution -->
+            <div class="footer-section footer-caution">
+                <h4>
+                    <span class="warning-icon">⚠️</span>
+                    Caution
+                </h4>
+                <p>
+                    AI predictions may not be 100% accurate. Please verify results before action.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Bottom -->
+        <div class="footer-bottom">
+            <p>
+                &copy; 2026 SpeechShield. All rights reserved. |
+                Building a better internet, one word at a time.
+            </p>
+        </div>
+    </div>
+</footer>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/about.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - SpeechShield</title>
+    <meta name="description"
+        content="Frequently asked questions about SpeechShield — the AI-powered hate speech detection platform. Learn how it works, about privacy, and more.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/faq.css') }}">
+</head>
+
+<body>
+
+    <!-- Three.js Animated Background Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo-container">
+                <div class="shield-icon">
+                    <svg viewBox="0 0 100 100" width="50" height="50">
+                        <path d="M50 10 L20 25 L20 50 Q20 75 50 90 Q80 75 80 50 L80 25 Z" fill="none"
+                            stroke="currentColor" stroke-width="3" />
+                        <circle cx="50" cy="50" r="15" fill="currentColor" opacity="0.3" />
+                    </svg>
+                </div>
+                <h1 class="logo-text">SpeechShield</h1>
+            </div>
+            <nav class="nav">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/about" class="nav-link">About Us</a>
+                <a href="/contact" class="nav-link">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+
+            <!-- Hero -->
+            <div class="faq-hero">
+                <h2 class="page-title">Frequently Asked Questions</h2>
+                <p class="page-subtitle">Everything you need to know about SpeechShield — how it works, what it can do,
+                    and how we protect your privacy.</p>
+
+                <!-- Search -->
+                <div class="faq-search-wrapper">
+                    <span class="search-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                    </span>
+                    <input type="text" id="faqSearch" class="faq-search-input" placeholder="Search questions…"
+                        aria-label="Search FAQ" autocomplete="off">
+                </div>
+            </div>
+
+            <!-- Category Filter Tabs -->
+            <div class="faq-categories" role="tablist" aria-label="FAQ Categories">
+                <button class="cat-btn active" data-cat="all">All Topics</button>
+                <button class="cat-btn" data-cat="general">🛡️ General</button>
+                <button class="cat-btn" data-cat="how-it-works">⚙️ How It Works</button>
+                <button class="cat-btn" data-cat="privacy">🔒 Privacy & Data</button>
+                <button class="cat-btn" data-cat="technical">💡 Technical</button>
+            </div>
+
+            <!-- FAQ Accordion -->
+            <section class="faq-main-section" aria-label="FAQ Accordion">
+                <div id="faqContainer"></div>
+
+                <!-- No Results Message -->
+                <div id="noResults" class="no-results">
+                    <div class="no-results-icon">🔍</div>
+                    <h3>No results found</h3>
+                    <p>Try different keywords or browse by category above.</p>
+                </div>
+            </section>
+
+            <!-- Stats Bar -->
+            <div class="faq-stats">
+                <div class="faq-stat">
+                    <div class="faq-stat-num" data-count="16" data-suffix="">0</div>
+                    <div class="faq-stat-label">Questions Answered</div>
+                </div>
+                <div class="faq-stat">
+                    <div class="faq-stat-num" data-count="4" data-suffix="">0</div>
+                    <div class="faq-stat-label">Topic Categories</div>
+                </div>
+                <div class="faq-stat">
+                    <div class="faq-stat-num" data-count="85.51" data-suffix="%">0</div>
+                    <div class="faq-stat-label">Detection Accuracy</div>
+                </div>
+                <div class="faq-stat">
+                    <div class="faq-stat-num" data-count="1" data-suffix="s">0</div>
+                    <div class="faq-stat-label">Avg. Analysis Time</div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="faq-cta">
+                <h3>Still have questions?</h3>
+                <p>Our team is happy to help. Reach out to us directly.</p>
+                <a href="/contact" class="cta-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                    Contact Us
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>SpeechShield</h4>
+                    <p>Building safer digital spaces through AI-powered hate speech detection.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Developers</h4>
+                    <p>Swetapadma Sahu</p>
+                    <p>Arpita Sasmal</p>
+                    <p>Sneha Barik</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="/about">About Us</a>
+                    <a href="/contact">Contact</a>
+                    <a href="/faq">FAQ</a>
+                </div>
+                <div class="footer-section footer-caution">
+                    <h4>
+                        <span class="warning-icon">⚠️</span>
+                        Caution
+                    </h4>
+                    <p>AI predictions may not be 100% accurate. Please verify results before action.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SpeechShield. All rights reserved. | Building a better internet, one word at a time.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/faq.js') }}"></script>
+</body>
+
+</html>

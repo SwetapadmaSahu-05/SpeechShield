@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpeechShield - Hate Speech Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Animated Background Particles -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="logo-container">
+                <div class="shield-icon">
+                    <svg viewBox="0 0 100 100" width="50" height="50">
+                        <path d="M50 10 L20 25 L20 50 Q20 75 50 90 Q80 75 80 50 L80 25 Z" fill="none" stroke="currentColor" stroke-width="3"/>
+                        <circle cx="50" cy="50" r="15" fill="currentColor" opacity="0.3"/>
+                    </svg>
+                </div>
+                <h1 class="logo-text">SpeechShield</h1>
+            </div>
+            <nav class="nav">
+                <a href="/" class="nav-link active">Home</a>
+                <a href="/about" class="nav-link">About Us</a>
+                <a href="/contact" class="nav-link">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Section -->
+    <main class="main">
+        <div class="container">
+            <div class="hero-section">
+                <h2 class="hero-title">Detect Hate Speech Instantly</h2>
+                <p class="hero-subtitle">Powered by AI to create safer online communities</p>
+            </div>
+
+            <div class="detection-card">
+                <div class="card-header">
+                    <h3>Analyze Text</h3>
+                    <div class="pulse-indicator"></div>
+                </div>
+
+                <div class="input-section">
+                    <textarea 
+                        id="speechInput" 
+                        class="speech-input" 
+                        placeholder="Enter text to analyze for hate speech..."
+                        rows="6"
+                    ></textarea>
+                    <!-- Voice Button -->
+    <button id="voiceBtn" class="check-btn" style="margin-top:10px;">
+        🎤 Start Voice Input
+    </button>
+    <div id="voiceStatus" class="voice-status hidden">
+    <span class="record-dot"></span>
+    Listening...
+</div>
+                    <div class="char-counter">
+                        <span id="charCount">0</span> / 1000 characters
+                    </div>
+                </div>
+                <div class="sample-section">
+    <p><b>Try Sample Text:</b></p>
+
+    <button class="sample-btn" data-text="That community is toxic.">
+        Hate Speech Example
+    </button>
+
+    <button class="sample-btn" data-text="You are acting foolish.">
+        Offensive Example
+    </button>
+
+    <button class="sample-btn" data-text="Good morning everyone.">
+        Safe Example
+    </button>
+</div>
+
+                <button id="checkBtn" class="check-btn">
+                    <span class="btn-text">Analyze Text</span>
+                    <svg class="btn-icon" viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="currentColor" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                    </svg>
+                </button>
+
+                <!-- Loading Animation -->
+                <div id="loadingSection" class="loading-section hidden">
+                    <div class="loading-spinner">
+                        <div class="spinner-ring"></div>
+                        <div class="spinner-ring"></div>
+                        <div class="spinner-ring"></div>
+                    </div>
+                    <p class="loading-text">Analyzing text...</p>
+                </div>
+
+                <!-- Result Section -->
+                <div id="resultSection" class="result-section hidden">
+                    <div class="result-card">
+                        <div class="result-icon">
+                            <svg id="resultIconSvg" viewBox="0 0 100 100" width="80" height="80">
+                                <!-- Icon will be dynamically updated -->
+                            </svg>
+                        </div>
+                        <h3 id="resultTitle" class="result-title"></h3>
+                        <p id="resultMessage" class="result-message"></p>
+                        <div class="result-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Confidence:</span>
+                                <span id="confidence" class="detail-value">--</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Category:</span>
+                                <span id="category" class="detail-value">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="stats-section">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalChecks">0</div>
+                    <div class="stat-label">Texts Analyzed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">85.51%</div>
+                    <div class="stat-label">Accuracy Rate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">&lt;1s</div>
+                    <div class="stat-label">Analysis Time</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+   <!-- Footer Section -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+
+            <!-- Brand -->
+            <div class="footer-section">
+                <h4>SpeechShield</h4>
+                <p>
+                    Building safer digital spaces through AI-powered hate speech detection.
+                </p>
+            </div>
+
+            <!-- Developers -->
+            <div class="footer-section">
+                <h4>Developers</h4>
+                <p>Swetapadma Sahu</p>
+                <p>Arpita Sasmal</p>
+                <p>Sneha Barik</p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="/about">About Us</a>
+                <a href="/contact">Contact</a>
+            </div>
+
+            <!-- Caution -->
+            <div class="footer-section footer-caution">
+                <h4>
+                    <span class="warning-icon">⚠️</span>
+                    Caution
+                </h4>
+                <p>
+                    AI predictions may not be 100% accurate. Please verify results before action.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Bottom -->
+        <div class="footer-bottom">
+            <p>
+                &copy; 2026 SpeechShield. All rights reserved. |
+                Building a better internet, one word at a time.
+            </p>
+        </div>
+    </div>
+</footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

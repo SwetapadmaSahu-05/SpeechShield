@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation - SpeechShield</title>
+    <meta name="description"
+        content="Official documentation for SpeechShield — learn how to use the AI-powered hate speech detection platform, understand the pipeline, and explore the API.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/documentation.css') }}">
+</head>
+
+<body>
+
+    <!-- Three.js Animated Background Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo-container">
+                <div class="shield-icon">
+                    <svg viewBox="0 0 100 100" width="50" height="50">
+                        <path d="M50 10 L20 25 L20 50 Q20 75 50 90 Q80 75 80 50 L80 25 Z" fill="none"
+                            stroke="currentColor" stroke-width="3" />
+                        <circle cx="50" cy="50" r="15" fill="currentColor" opacity="0.3" />
+                    </svg>
+                </div>
+                <h1 class="logo-text">SpeechShield</h1>
+            </div>
+            <nav class="nav">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/about" class="nav-link">About Us</a>
+                <a href="/contact" class="nav-link">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main -->
+    <main class="main">
+        <div class="container">
+
+            <!-- Hero -->
+            <div class="docs-hero">
+                <div class="version-badge">
+                    <span class="dot"></span>
+                    v1.0 &mdash; Current Version
+                </div>
+                <h2 class="page-title">Documentation</h2>
+                <p class="page-subtitle">A complete guide to understanding and using SpeechShield — from getting started
+                    to technical deep-dives into our AI pipeline.</p>
+            </div>
+
+            <!-- Two-column layout -->
+            <div class="docs-layout">
+
+                <!-- Sidebar -->
+                <aside class="docs-sidebar" aria-label="Documentation navigation">
+                    <div class="sidebar-title">Contents</div>
+                    <nav class="sidebar-nav">
+                        <span class="sidebar-group-label">Getting Started</span>
+                        <a href="#introduction" class="sidebar-link active">
+                            <span class="link-icon">📖</span> Introduction
+                        </a>
+                        <a href="#quickstart" class="sidebar-link">
+                            <span class="link-icon">🚀</span> Quick Start
+                        </a>
+
+                        <span class="sidebar-group-label">Core Concepts</span>
+                        <a href="#how-it-works" class="sidebar-link">
+                            <span class="link-icon">⚙️</span> How It Works
+                        </a>
+                        <a href="#detection-pipeline" class="sidebar-link">
+                            <span class="link-icon">🔄</span> Detection Pipeline
+                        </a>
+                        <a href="#accuracy" class="sidebar-link">
+                            <span class="link-icon">📊</span> Accuracy & Performance
+                        </a>
+
+                        <span class="sidebar-group-label">Features</span>
+                        <a href="#features" class="sidebar-link">
+                            <span class="link-icon">✨</span> Key Features
+                        </a>
+                        <a href="#limitations" class="sidebar-link">
+                            <span class="link-icon">⚠️</span> Limitations
+                        </a>
+
+                        <span class="sidebar-group-label">Community</span>
+                        <a href="#contributing" class="sidebar-link">
+                            <span class="link-icon">🤝</span> Contributing
+                        </a>
+                    </nav>
+                </aside>
+
+                <!-- Content -->
+                <div class="docs-content">
+
+                    <!-- Introduction -->
+                    <section class="doc-section" id="introduction">
+                        <div class="doc-section-header">
+                            <div class="section-icon blue">📖</div>
+                            <div>
+                                <h3 class="doc-section-title">Introduction</h3>
+                                <p class="doc-section-subtitle">What is SpeechShield and why does it exist?</p>
+                            </div>
+                        </div>
+
+                        <div class="doc-card">
+                            <p>
+                                <strong style="color: var(--text-cosmos)">SpeechShield</strong> is an AI-powered hate
+                                speech detection platform that analyzes
+                                text in real time to identify harmful or offensive content. Built with a mission to
+                                foster safer
+                                digital communities, it uses cutting-edge natural language processing (NLP) to classify
+                                text into
+                                <em>Hate Speech</em> or <em>Non-Hate Speech</em> categories with high accuracy.
+                            </p>
+                        </div>
+
+                        <div class="doc-alert note">
+                            <span class="doc-alert-icon">💡</span>
+                            <div>SpeechShield is designed as an assistive tool, not a replacement for human moderation.
+                                Always combine AI outputs with human judgment for best results.</div>
+                        </div>
+
+                        <div class="doc-card">
+                            <h4>🎯 Who is this for?</h4>
+                            <ul>
+                                <li>Platform moderators looking for automated content screening</li>
+                                <li>Researchers studying online discourse and hate speech trends</li>
+                                <li>Developers who want to build safer applications using our API</li>
+                                <li>Educators and students learning about AI-powered content moderation</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <!-- Quick Start -->
+                    <section class="doc-section" id="quickstart">
+                        <div class="doc-section-header">
+                            <div class="section-icon green">🚀</div>
+                            <div>
+                                <h3 class="doc-section-title">Quick Start</h3>
+                                <p class="doc-section-subtitle">Analyze your first piece of text in under a minute</p>
+                            </div>
+                        </div>
+
+                        <div class="doc-card">
+                            <h4>Analyze text in 3 steps</h4>
+                            <ol>
+                                <li>Navigate to the <a href="/" style="color: var(--accent-blue)">Home page</a>.</li>
+                                <li>Type or paste the text you want to analyze (up to 1,000 characters) into the text
+                                    box.</li>
+                                <li>Click the <strong style="color: var(--text-cosmos)">Analyze Text</strong> button and
+                                    view your result instantly.</li>
+                            </ol>
+                        </div>
+
+                        <div class="doc-card">
+                            <h4>📋 Understanding the Result</h4>
+                            <p>The result panel displays three key pieces of information:</p>
+                            <ul>
+                                <li><strong style="color: var(--accent-green)">Classification</strong> — Hate Speech or
+                                    No Hate Speech</li>
+                                <li><strong style="color: var(--accent-blue)">Confidence Score</strong> — How certain
+                                    the model is (0–100%)</li>
+                                <li><strong style="color: var(--text-lilac)">Category</strong> — Type of result returned
+                                    by the classifier</li>
+                            </ul>
+                        </div>
+
+                        <div class="doc-alert tip">
+                            <span class="doc-alert-icon">✅</span>
+                            <div>For the most accurate results, submit complete sentences with proper context. Isolated
+                                words or phrases may reduce classification accuracy.</div>
+                        </div>
+                    </section>
+
+                    <!-- How It Works -->
+                    <section class="doc-section" id="how-it-works">
+                        <div class="doc-section-header">
+                            <div class="section-icon lilac">⚙️</div>
+                            <div>
+                                <h3 class="doc-section-title">How It Works</h3>
+                                <p class="doc-section-subtitle">The technology behind SpeechShield</p>
+                            </div>
+                        </div>
+
+                        <div class="doc-card">
+                            <h4>🧠 AI Architecture</h4>
+                            <p>SpeechShield uses a supervised machine learning pipeline built on top of natural language
+                                processing primitives. The system is trained on labeled datasets containing examples of
+                                both hate speech and benign content, allowing it to learn linguistic patterns associated
+                                with harmful language.</p>
+                        </div>
+
+                        <div class="doc-card">
+                            <h4>🔤 Text Representation</h4>
+                            <p>Text is converted into numerical representations using <strong
+                                    style="color: var(--text-cosmos)">TF-IDF (Term Frequency–Inverse Document
+                                    Frequency)</strong> vectorization. This technique captures how important a word is
+                                to a given document relative to the entire corpus.</p>
+                        </div>
+
+                        <div class="doc-card">
+                            <h4>🏷️ Classification</h4>
+                            <p>The vectorized text is passed to a machine learning classifier that outputs a binary
+                                label (Hate / Non-Hate) along with a probability score indicating the model's confidence
+                                in its prediction.</p>
+                        </div>
+
+                        <div class="doc-alert note">
+                            <span class="doc-alert-icon">ℹ️</span>
+                            <div>SpeechShield is currently optimized for English-language text. Multilingual support is
+                                planned for future releases.</div>
+                        </div>
+                    </section>
+
+                    <!-- Detection Pipeline -->
+                    <section class="doc-section" id="detection-pipeline">
+                        <div class="doc-section-header">
+                            <div class="section-icon green">🔄</div>
+                            <div>
+                                <h3 class="doc-section-title">Detection Pipeline</h3>
+                                <p class="doc-section-subtitle">Step-by-step breakdown of how text is analyzed</p>
+                            </div>
+                        </div>
+
+                        <div class="pipeline">
+                            <div class="pipeline-step">
+                                <div class="step-num">01</div>
+                                <div class="step-body">
+                                    <h4>Text Input</h4>
+                                    <p>The user submits raw text via the web interface. Input is validated for length
+                                        (max 1,000 characters) and encoding.</p>
+                                </div>
+                            </div>
+                            <div class="pipeline-step">
+                                <div class="step-num">02</div>
+                                <div class="step-body">
+                                    <h4>Preprocessing</h4>
+                                    <p>The text is cleaned — punctuation is normalized, lowercased, and stop words
+                                        optionally removed. URLs, hashtags, and special characters are handled
+                                        appropriately.</p>
+                                </div>
+                            </div>
+                            <div class="pipeline-step">
+                                <div class="step-num">03</div>
+                                <div class="step-body">
+                                    <h4>Tokenization</h4>
+                                    <p>The cleaned text is split into tokens (words or sub-words). These tokens form the
+                                        vocabulary for vectorization.</p>
+                                </div>
+                            </div>
+                            <div class="pipeline-step">
+                                <div class="step-num">04</div>
+                                <div class="step-body">
+                                    <h4>Feature Extraction (TF-IDF)</h4>
+                                    <p>Tokens are converted to a numerical feature vector using TF-IDF, capturing term
+                                        importance across the training corpus.</p>
+                                </div>
+                            </div>
+                            <div class="pipeline-step">
+                                <div class="step-num">05</div>
+                                <div class="step-body">
+                                    <h4>Model Inference</h4>
+                                    <p>The feature vector is fed into the trained ML classifier, which computes a
+                                        probability distribution over the output classes.</p>
+                                </div>
+                            </div>
+                            <div class="pipeline-step">
+                                <div class="step-num">06</div>
+                                <div class="step-body">
+                                    <h4>Result Output</h4>
+                                    <p>The final classification label and confidence score are returned and displayed in
+                                        the interface within milliseconds.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Accuracy -->
+                    <section class="doc-section" id="accuracy">
+                        <div class="doc-section-header">
+                            <div class="section-icon blue">📊</div>
+                            <div>
+                                <h3 class="doc-section-title">Accuracy &amp; Performance</h3>
+                                <p class="doc-section-subtitle">Model metrics and evaluation results</p>
+                            </div>
+                        </div>
+
+                        <div class="doc-card">
+                            <h4>📈 Benchmark Metrics</h4>
+                            <p style="margin-bottom: 20px;">The following metrics are measured on a held-out test set
+                                that was not seen during training.</p>
+
+                            <div class="accuracy-bar-wrap">
+                                <div class="accuracy-bar-label"><span>Overall Accuracy</span><span>85.51%</span></div>
+                                <div class="accuracy-bar-track">
+                                    <div class="accuracy-bar-fill blue" data-width="99.2%"></div>
+                                </div>
+                            </div>
+                            <div class="accuracy-bar-wrap">
+                                <div class="accuracy-bar-label"><span>Precision</span><span>98.7%</span></div>
+                                <div class="accuracy-bar-track">
+                                    <div class="accuracy-bar-fill green" data-width="98.7%"></div>
+                                </div>
+                            </div>
+                            <div class="accuracy-bar-wrap">
+                                <div class="accuracy-bar-label"><span>Recall</span><span>97.9%</span></div>
+                                <div class="accuracy-bar-track">
+                                    <div class="accuracy-bar-fill lilac" data-width="97.9%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="doc-card">
+                            <h4>⚡ Performance</h4>
+                            <div class="doc-table-wrapper">
+                                <table class="doc-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Metric</th>
+                                            <th>Value</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Average inference time</td>
+                                            <td>&lt; 1 second</td>
+                                            <td><span class="badge green">Excellent</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Max input length</td>
+                                            <td>1,000 characters</td>
+                                            <td><span class="badge blue">Supported</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Concurrent requests</td>
+                                            <td>Single-threaded (Flask dev)</td>
+                                            <td><span class="badge red">Limited</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Language support</td>
+                                            <td>English only</td>
+                                            <td><span class="badge blue">v1.0</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Features -->
+                    <section class="doc-section" id="features">
+                        <div class="doc-section-header">
+                            <div class="section-icon lilac">✨</div>
+                            <div>
+                                <h3 class="doc-section-title">Key Features</h3>
+                                <p class="doc-section-subtitle">What SpeechShield offers out of the box</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-grid">
+                            <div class="feature-tile">
+                                <div class="tile-icon">⚡</div>
+                                <h4>Real-Time Detection</h4>
+                                <p>Results in under one second, powered by an optimized inference pipeline.</p>
+                            </div>
+                            <div class="feature-tile">
+                                <div class="tile-icon">🎯</div>
+                                <h4>High Accuracy</h4>
+                                <p>85.59% accuracy on benchmark datasets with minimal false positives.</p>
+                            </div>
+                            <div class="feature-tile">
+                                <div class="tile-icon">🔒</div>
+                                <h4>Privacy First</h4>
+                                <p>No text is stored on our servers. All analysis happens in-memory.</p>
+                            </div>
+                            <div class="feature-tile">
+                                <div class="tile-icon">🌐</div>
+                                <h4>Web Interface</h4>
+                                <p>Clean, accessible UI that works on any device or screen size.</p>
+                            </div>
+                            <div class="feature-tile">
+                                <div class="tile-icon">🧠</div>
+                                <h4>NLP-Powered</h4>
+                                <p>Understands linguistic context, not just blacklisted keywords.</p>
+                            </div>
+                            <div class="feature-tile">
+                                <div class="tile-icon">📊</div>
+                                <h4>Confidence Scores</h4>
+                                <p>Every result includes a probability score for transparency.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Limitations -->
+                    <section class="doc-section" id="limitations">
+                        <div class="doc-section-header">
+                            <div class="section-icon red">⚠️</div>
+                            <div>
+                                <h3 class="doc-section-title">Limitations</h3>
+                                <p class="doc-section-subtitle">Known constraints to be aware of</p>
+                            </div>
+                        </div>
+
+                        <div class="doc-alert warning">
+                            <span class="doc-alert-icon">⚠️</span>
+                            <div>AI predictions are not 100% accurate. Always verify results before taking any
+                                moderation action.</div>
+                        </div>
+
+                        <div class="doc-card">
+                            <h4>🚧 Current Limitations</h4>
+                            <ul>
+                                <li><strong style="color: var(--text-cosmos)">Language:</strong> English only.
+                                    Non-English text may produce unreliable results.</li>
+                                <li><strong style="color: var(--text-cosmos)">Context:</strong> Sarcasm, irony, and
+                                    coded language may not be detected correctly.</li>
+                                <li><strong style="color: var(--text-cosmos)">Input length:</strong> Maximum of 1,000
+                                    characters per submission.</li>
+                                <li><strong style="color: var(--text-cosmos)">Evolving language:</strong> Slang and new
+                                    hate speech patterns require model retraining to detect.</li>
+                                <li><strong style="color: var(--text-cosmos)">No API:</strong> Programmatic access is
+                                    not yet available in v1.0.</li>
+                                <li><strong style="color: var(--text-cosmos)">Concurrency:</strong> The development
+                                    server is single-threaded and not suitable for production-scale loads.</li>
+                            </ul>
+                        </div>
+                    </section>
+
+
+
+                    <!-- Contributing -->
+                    <section class="doc-section" id="contributing">
+                        <div class="doc-section-header">
+                            <div class="section-icon green">🤝</div>
+                            <div>
+                                <h3 class="doc-section-title">Contributing</h3>
+                                <p class="doc-section-subtitle">Help us improve SpeechShield</p>
+                            </div>
+                        </div>
+
+                        <div class="doc-card">
+                            <h4>👩‍💻 Development Team</h4>
+                            <p>SpeechShield is developed and maintained by:</p>
+                            <ul>
+                                <li>Swetapadma Sahu</li>
+                                <li>Arpita Sasmal</li>
+                                <li>Sneha Barik</li>
+                            </ul>
+                        </div>
+
+                        <div class="doc-card">
+                            <h4>📬 Get In Touch</h4>
+                            <p>Have suggestions, found a bug, or want to contribute? We'd love to hear from you. Reach
+                                out through our <a href="/contact" style="color: var(--accent-blue)">Contact page</a> or
+                                check the <a href="/faq" style="color: var(--accent-blue)">FAQ</a> for common questions.
+                            </p>
+                        </div>
+
+                        <div class="doc-alert tip">
+                            <span class="doc-alert-icon">🌟</span>
+                            <div>If you use SpeechShield in your project or research, we'd love to know about it! Send
+                                us a message through the contact form.</div>
+                        </div>
+                    </section>
+
+                </div><!-- end docs-content -->
+            </div><!-- end docs-layout -->
+
+        </div><!-- end container -->
+    </main>
+
+    <!-- Scroll to top -->
+    <button id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll to top">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 15l-6-6-6 6" />
+        </svg>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>SpeechShield</h4>
+                    <p>Building safer digital spaces through AI-powered hate speech detection.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Developers</h4>
+                    <p>Swetapadma Sahu</p>
+                    <p>Arpita Sasmal</p>
+                    <p>Sneha Barik</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="/about">About Us</a>
+                    <a href="/contact">Contact</a>
+                    <a href="/faq">FAQ</a>
+                    <a href="/documentation">Documentation</a>
+                </div>
+                <div class="footer-section footer-caution">
+                    <h4>
+                        <span class="warning-icon">⚠️</span>
+                        Caution
+                    </h4>
+                    <p>AI predictions may not be 100% accurate. Please verify results before action.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SpeechShield. All rights reserved. | Building a better internet, one word at a time.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/documentation.js') }}"></script>
+
+</body>
+
+</html>

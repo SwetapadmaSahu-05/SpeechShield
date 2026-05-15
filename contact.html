@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - SpeechShield</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/contact.css') }}">
+</head>
+<body>
+    <!-- Animated Background Particles -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="logo-container">
+                <div class="shield-icon">
+                    <svg viewBox="0 0 100 100" width="50" height="50">
+                        <path d="M50 10 L20 25 L20 50 Q20 75 50 90 Q80 75 80 50 L80 25 Z" fill="none" stroke="currentColor" stroke-width="3"/>
+                        <circle cx="50" cy="50" r="15" fill="currentColor" opacity="0.3"/>
+                    </svg>
+                </div>
+                <h1 class="logo-text">SpeechShield</h1>
+            </div>
+            <nav class="nav">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/about" class="nav-link">About Us</a>
+                <a href="/contact" class="nav-link active">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Section -->
+    <main class="main contact-main">
+        <div class="container">
+            <!-- Hero Section -->
+            <div class="contact-hero">
+                <h2 class="page-title">Get In Touch</h2>
+                <p class="page-subtitle">We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+            </div>
+
+            <div class="contact-wrapper">
+                <!-- Contact Form -->
+                <div class="contact-form-section">
+                    <div class="form-card">
+                        <h3 class="form-title">Send Us a Message</h3>
+                        
+                        <div id="formContainer">
+                            <div class="input-group">
+                                <label for="name">Full Name</label>
+                                <div class="input-wrapper">
+                                    <svg class="input-icon" viewBox="0 0 24 24" width="20" height="20">
+                                        <path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                                    </svg>
+                                    <input type="text" id="name" placeholder="John Doe" required>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="email">Email Address</label>
+                                <div class="input-wrapper">
+                                    <svg class="input-icon" viewBox="0 0 24 24" width="20" height="20">
+                                        <path fill="currentColor" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                                    </svg>
+                                    <input type="email" id="email" placeholder="john@example.com" required>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="subject">Subject</label>
+                                <div class="input-wrapper">
+                                    <svg class="input-icon" viewBox="0 0 24 24" width="20" height="20">
+                                        <path fill="currentColor" d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z"/>
+                                    </svg>
+                                    <input type="text" id="subject" placeholder="How can we help?" required>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="message">Message</label>
+                                <div class="input-wrapper">
+                                    <svg class="input-icon textarea-icon" viewBox="0 0 24 24" width="20" height="20">
+                                        <path fill="currentColor" d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/>
+                                    </svg>
+                                    <textarea id="message" rows="6" placeholder="Tell us more about your inquiry..." required></textarea>
+                                </div>
+                            </div>
+
+                            <button type="submit" id="submitBtn" class="submit-btn">
+                                <span class="btn-content">
+                                    <svg class="btn-icon" viewBox="0 0 24 24" width="20" height="20">
+                                        <path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                                    </svg>
+                                    <span>Send Message</span>
+                                </span>
+                                <div class="btn-particles"></div>
+                            </button>
+                        </div>
+
+                        <!-- Success Message -->
+                        <div id="successMessage" class="success-message hidden">
+                            <div class="success-icon">
+                                <svg viewBox="0 0 100 100" width="80" height="80">
+                                    <circle cx="50" cy="50" r="45" fill="none" stroke="#4ade80" stroke-width="4"/>
+                                    <path d="M 30 50 L 45 65 L 70 35" fill="none" stroke="#4ade80" stroke-width="6" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <h3>Message Sent Successfully!</h3>
+                            <p>Thank you for reaching out. We'll get back to you within 24 hours.</p>
+                            <button id="sendAnotherBtn" class="secondary-btn">Send Another Message</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="contact-info-section">
+                    <div class="info-card">
+                        <h3 class="info-title">Contact Information</h3>
+                        <p class="info-subtitle">Reach out to us through any of these channels</p>
+
+                        <div class="info-items">
+                            <div class="info-item">
+                                <div class="info-icon email-icon">
+                                    <svg viewBox="0 0 24 24" width="24" height="24">
+                                        <path fill="currentColor" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                                    </svg>
+                                </div>
+                                <div class="info-content">
+                                    <h4>Email</h4>
+                                    <p>contact@speechshield.ai</p>
+                                </div>
+                            </div>
+
+                            <div class="info-item">
+                                <div class="info-icon phone-icon">
+                                    <svg viewBox="0 0 24 24" width="24" height="24">
+                                        <path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                                    </svg>
+                                </div>
+                                <div class="info-content">
+                                    <h4>Phone</h4>
+                                    <p>+91 70084 65290</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Quick Links -->
+                    <div class="faq-card">
+                        <h3>Quick Help</h3>
+                        <div class="faq-links">
+                            <a href="/documentation" class="faq-link">
+                                <span>📘</span>
+                                <div>
+                                    <h4>Documentation</h4>
+                                    <p>Learn how to use SpeechShield</p>
+                                </div>
+                            </a>
+                            <a href="/faq" class="faq-link">
+                                <span>💬</span>
+                                <div>
+                                    <h4>FAQs</h4>
+                                    <p>Find answers to common questions</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+<!-- Footer Section -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+
+            <!-- Brand -->
+            <div class="footer-section">
+                <h4>SpeechShield</h4>
+                <p>
+                    Building safer digital spaces through AI-powered hate speech detection.
+                </p>
+            </div>
+
+            <!-- Developers -->
+            <div class="footer-section">
+                <h4>Developers</h4>
+                <p>Swetapadma Sahu</p>
+                <p>Arpita Sasmal</p>
+                <p>Sneha Barik</p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="/about">About Us</a>
+                <a href="/contact">Contact</a>
+            </div>
+
+            <!-- Caution -->
+            <div class="footer-section footer-caution">
+                <h4>
+                    <span class="warning-icon">⚠️</span>
+                    Caution
+                </h4>
+                <p>
+                    AI predictions may not be 100% accurate. Please verify results before action.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Bottom -->
+        <div class="footer-bottom">
+            <p>
+                &copy; 2026 SpeechShield. All rights reserved. |
+                Building a better internet, one word at a time.
+            </p>
+        </div>
+    </div>
+</footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/contact.js') }}"></script>
+</body>
+</html>
