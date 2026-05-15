@@ -16,7 +16,6 @@ An AI-powered complaint management and speech analysis system that automatically
 Frontend: HTML, CSS, JavaScript
 Backend: Python, Flask
 Machine Learning: Scikit-learn, NLP
-Database: SQLite
 Version Control: Git & GitHub
 
 ⚙️ How It Works
